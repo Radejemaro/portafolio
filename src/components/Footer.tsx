@@ -1,3 +1,4 @@
+import { useLang } from "../i18n/useLang"
 import profile from "../data/profile.json"
 
 const socials = [
@@ -12,11 +13,13 @@ function iconPath(name: string) {
 }
 
 export default function Footer() {
+  const { t } = useLang()
+
   return (
-    <footer className="border-t border-white/5 py-8">
+    <footer className="border-t py-8" style={{ borderColor: "var(--border)", backgroundColor: "var(--bg)" }}>
       <div className="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
         <p className="text-sm text-muted">
-          &copy; {new Date().getFullYear()} {profile.name} — Construido con React + TypeScript
+          &copy; {new Date().getFullYear()} Ramon Macias — {t("footer.hecho")}
         </p>
         <div className="flex items-center gap-4">
           {socials.map((s) => (

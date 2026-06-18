@@ -1,16 +1,43 @@
 [
   {
-    "role": "Backend Developer",
-    "company": "Hyatt Regency",
-    "period": "2024 — Presente",
-    "description": "Desarrollo y mantenimiento de sistemas internos con Laravel y MySQL. Optimización de consultas y mejora de procesos.",
+    "role": "experience.hyatt.role",
+    "company": "experience.hyatt.company",
+    "period": "experience.hyatt.period",
+    "bullets": [
+      "experience.hyatt.b1",
+      "experience.hyatt.b2",
+      "experience.hyatt.b3"
+    ],
     "type": "work"
   },
   {
-    "role": "Estudiante de Ingeniería",
-    "company": "PPEP TEC",
-    "period": "2022 — 2026",
-    "description": "Formación en desarrollo de software, bases de datos y metodologías ágiles. Graduación en Junio 2026.",
+    "role": "experience.secrets.role",
+    "company": "experience.secrets.company",
+    "period": "experience.secrets.period",
+    "bullets": [
+      "experience.secrets.b1",
+      "experience.secrets.b2",
+      "experience.secrets.b3"
+    ],
+    "type": "work"
+  },
+  {
+    "role": "experience.intern.role",
+    "company": "experience.intern.company",
+    "period": "experience.intern.period",
+    "bullets": [
+      "experience.intern.b1",
+      "experience.intern.b2"
+    ],
+    "type": "work"
+  },
+  {
+    "role": "experience.edu.role",
+    "company": "experience.edu.company",
+    "period": "experience.edu.period",
+    "bullets": [
+      "experience.edu.b1"
+    ],
     "type": "education"
   }
 ]

@@ -1,14 +1,16 @@
 import { motion, useReducedMotion } from "motion/react"
+import { useLang } from "../i18n/useLang"
 import skillsData from "../data/skills.json"
 
 const categories = [
-  { key: "backend", label: "Backend" },
-  { key: "frontend", label: "Frontend" },
-  { key: "database", label: "Bases de datos" },
-  { key: "languages", label: "Lenguajes" },
-  { key: "tools", label: "Herramientas" },
-  { key: "design", label: "Diseño" },
-  { key: "mobile", label: "Mobile" },
+  { key: "backend", label: "skills.backend" },
+  { key: "frontend", label: "skills.frontend" },
+  { key: "database", label: "skills.database" },
+  { key: "languages", label: "skills.languages" },
+  { key: "tools", label: "skills.tools" },
+  { key: "qaops", label: "skills.qaops" },
+  { key: "design", label: "skills.design" },
+  { key: "mobile", label: "skills.mobile" },
 ]
 
 function skillImgUrl(slug: string) {
@@ -17,9 +19,10 @@ function skillImgUrl(slug: string) {
 
 export default function Skills() {
   const reduce = useReducedMotion()
+  const { t } = useLang()
 
   return (
-    <section id="skills" className="py-24 md:py-32 bg-surface">
+    <section id="skills" className="py-24 md:py-32" style={{ backgroundColor: "var(--surface)" }}>
       <div className="max-w-6xl mx-auto px-4">
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 40 }}
@@ -29,10 +32,10 @@ export default function Skills() {
           className="text-center mb-16"
         >
           <span className="font-mono text-xs text-pkmn-fire uppercase tracking-[0.2em]">
-            Tecnologías
+            {t("skills.titulo")}
           </span>
-          <h2 className="mt-3 text-3xl md:text-4xl font-bold text-ink tracking-tighter">
-            Skills
+          <h2 className="mt-3 text-3xl md:text-4xl font-bold tracking-tighter" style={{ color: "var(--ink)" }}>
+            {t("skills.titulo")}
           </h2>
         </motion.div>
 
@@ -43,7 +46,7 @@ export default function Skills() {
             return (
               <div key={cat.key}>
                 <h3 className="font-mono text-xs text-muted uppercase tracking-[0.15em] mb-3">
-                  {cat.label}
+                  {t(cat.label)}
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {items.map((skill, i) => (
@@ -53,7 +56,8 @@ export default function Skills() {
                       whileInView={{ opacity: 1, scale: 1 }}
                       viewport={{ once: true }}
                       transition={{ delay: i * 0.03, duration: 0.2 }}
-                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-surface-elevated border border-white/5 text-sm text-muted hover:text-ink hover:border-pkmn-electric/30 transition-all"
+                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-sm text-muted hover:text-ink hover:border-pkmn-electric/30 transition-all"
+                      style={{ backgroundColor: "var(--surface-elevated)", borderColor: "var(--border)" }}
                     >
                       <img
                         src={skillImgUrl(skill.icon)}

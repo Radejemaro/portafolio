@@ -1,26 +1,44 @@
 [
   {
+    "id": "web4",
+    "title": "Web4.0",
+    "description": "projects.web4.desc",
+    "tags": ["React", "Node.js", "WebSockets", "MongoDB", "Docker"],
+    "url": "https://github.com/Radejemaro",
+    "image": null,
+    "process": [
+      { "step": "Problema", "detail": "projects.web4.p1", "tags": [] },
+      { "step": "Enfoque", "detail": "projects.web4.p2", "tags": [] },
+      { "step": "Solución", "detail": "projects.web4.p3", "tags": [] },
+      { "step": "Tecnologías", "detail": "", "tags": ["React", "TypeScript", "Node.js", "WebSockets", "MongoDB", "Docker"] }
+    ]
+  },
+  {
     "id": "estadias-playground",
     "title": "Estadias Playground",
-    "description": "Sandbox de prácticas profesionales — experimentación con Laravel, MySQL y APIs REST.",
+    "description": "projects.estadias.desc",
     "tags": ["PHP", "Laravel", "MySQL", "REST API"],
     "url": "https://github.com/Radejemaro/estadias-playground",
-    "image": null
+    "image": null,
+    "process": [
+      { "step": "Problema", "detail": "projects.estadias.p1", "tags": [] },
+      { "step": "Enfoque", "detail": "projects.estadias.p2", "tags": [] },
+      { "step": "Solución", "detail": "projects.estadias.p3", "tags": [] },
+      { "step": "Tecnologías", "detail": "", "tags": ["PHP", "Laravel", "MySQL", "Postman", "Git"] }
+    ]
   },
   {
     "id": "urfurtune",
     "title": "Urfurtune",
-    "description": "Plataforma web construida con Laravel y PHP para gestión empresarial interna.",
+    "description": "projects.urfurtune.desc",
     "tags": ["PHP", "Laravel", "Tailwind", "PostgreSQL"],
     "url": "https://github.com/Radejemaro/urfurtune",
-    "image": null
-  },
-  {
-    "id": "radejemaro",
-    "title": "Radejemaro Profile",
-    "description": "Perfil profesional README con badges de tecnologías, estadísticas de GitHub y enlaces.",
-    "tags": ["Markdown", "GitHub Profile"],
-    "url": "https://github.com/Radejemaro/Radejemaro",
-    "image": null
+    "image": null,
+    "process": [
+      { "step": "Problema", "detail": "projects.urfurtune.p1", "tags": [] },
+      { "step": "Enfoque", "detail": "projects.urfurtune.p2", "tags": [] },
+      { "step": "Solución", "detail": "projects.urfurtune.p3", "tags": [] },
+      { "step": "Tecnologías", "detail": "", "tags": ["PHP", "Laravel", "PostgreSQL", "Tailwind", "Bootstrap"] }
+    ]
   }
 ]

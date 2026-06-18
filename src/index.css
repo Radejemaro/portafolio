@@ -13,14 +13,32 @@
   --color-volley-sand: #e8c696;
   --color-volley-ocean: #1a6b8a;
   --color-volley-court: #2d8fbc;
-  --color-volley-line: #ffffff66;
 
-  --color-surface: #0f0f14;
-  --color-surface-elevated: #1a1a24;
-  --color-ink: #f4f4f6;
-  --color-muted: #a1a1aa;
-  --color-accent: #ee4444;
-  --color-accent-hover: #ff5555;
+  --color-surface: var(--bg);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+}
+
+:root {
+  --bg: #fafafa;
+  --surface: #f4f4f6;
+  --surface-elevated: #ffffff;
+  --ink: #18181b;
+  --muted: #71717a;
+  --border: #e4e4e7;
+  --nav-bg: #fafafae6;
+}
+
+[data-theme="dark"] {
+  --bg: #0f0f14;
+  --surface: #0a0a0f;
+  --surface-elevated: #1a1a24;
+  --ink: #f4f4f6;
+  --muted: #a1a1aa;
+  --border: #ffffff14;
+  --nav-bg: #0f0f14e6;
 }
 
 @layer base {
@@ -28,9 +46,15 @@
     scroll-behavior: smooth;
   }
 
+  body {
+    background-color: var(--bg);
+    color: var(--muted);
+    transition: background-color 0.3s, color 0.3s;
+  }
+
   ::selection {
     background-color: var(--color-pkmn-fire);
-    color: var(--color-ink);
+    color: #fff;
   }
 
   :focus-visible {
