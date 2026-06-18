@@ -1,0 +1,26 @@
+[
+  {
+    "id": "estadias-playground",
+    "title": "Estadias Playground",
+    "description": "Sandbox de prácticas profesionales — experimentación con Laravel, MySQL y APIs REST.",
+    "tags": ["PHP", "Laravel", "MySQL", "REST API"],
+    "url": "https://github.com/Radejemaro/estadias-playground",
+    "image": null
+  },
+  {
+    "id": "urfurtune",
+    "title": "Urfurtune",
+    "description": "Plataforma web construida con Laravel y PHP para gestión empresarial interna.",
+    "tags": ["PHP", "Laravel", "Tailwind", "PostgreSQL"],
+    "url": "https://github.com/Radejemaro/urfurtune",
+    "image": null
+  },
+  {
+    "id": "radejemaro",
+    "title": "Radejemaro Profile",
+    "description": "Perfil profesional README con badges de tecnologías, estadísticas de GitHub y enlaces.",
+    "tags": ["Markdown", "GitHub Profile"],
+    "url": "https://github.com/Radejemaro/Radejemaro",
+    "image": null
+  }
+]

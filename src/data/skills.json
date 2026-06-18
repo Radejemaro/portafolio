@@ -1,0 +1,22 @@
+[
+  { "name": "PHP", "icon": "php", "category": "backend" },
+  { "name": "Laravel", "icon": "laravel", "category": "backend" },
+  { "name": "MySQL", "icon": "mysql", "category": "database" },
+  { "name": "PostgreSQL", "icon": "postgresql", "category": "database" },
+  { "name": "MongoDB", "icon": "mongodb", "category": "database" },
+  { "name": "JavaScript", "icon": "javascript", "category": "frontend" },
+  { "name": "TypeScript", "icon": "typescript", "category": "frontend" },
+  { "name": "React", "icon": "react", "category": "frontend" },
+  { "name": "Node.js", "icon": "nodedotjs", "category": "backend" },
+  { "name": "Express", "icon": "express", "category": "backend" },
+  { "name": "Tailwind CSS", "icon": "tailwindcss", "category": "frontend" },
+  { "name": "Bootstrap", "icon": "bootstrap", "category": "frontend" },
+  { "name": "HTML5", "icon": "html5", "category": "frontend" },
+  { "name": "CSS3", "icon": "css3", "category": "frontend" },
+  { "name": "Git", "icon": "git", "category": "tools" },
+  { "name": "Java", "icon": "java", "category": "languages" },
+  { "name": ".NET", "icon": "dotnet", "category": "languages" },
+  { "name": "Figma", "icon": "figma", "category": "design" },
+  { "name": "Postman", "icon": "postman", "category": "tools" },
+  { "name": "Android", "icon": "androidstudio", "category": "mobile" }
+]

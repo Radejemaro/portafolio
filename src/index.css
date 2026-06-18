@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist Variable", "Inter", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+
+  --color-pkmn-fire: #ee4444;
+  --color-pkmn-electric: #ffde34;
+  --color-pkmn-water: #6390f0;
+  --color-pkmn-grass: #7ac74c;
+  --color-pkmn-psychic: #f95587;
+
+  --color-volley-sand: #e8c696;
+  --color-volley-ocean: #1a6b8a;
+  --color-volley-court: #2d8fbc;
+  --color-volley-line: #ffffff66;
+
+  --color-surface: #0f0f14;
+  --color-surface-elevated: #1a1a24;
+  --color-ink: #f4f4f6;
+  --color-muted: #a1a1aa;
+  --color-accent: #ee4444;
+  --color-accent-hover: #ff5555;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    background-color: var(--color-pkmn-fire);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-pkmn-fire);
+    outline-offset: 2px;
+  }
+}

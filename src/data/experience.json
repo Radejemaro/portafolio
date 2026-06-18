@@ -1,0 +1,16 @@
+[
+  {
+    "role": "Backend Developer",
+    "company": "Hyatt Regency",
+    "period": "2024 — Presente",
+    "description": "Desarrollo y mantenimiento de sistemas internos con Laravel y MySQL. Optimización de consultas y mejora de procesos.",
+    "type": "work"
+  },
+  {
+    "role": "Estudiante de Ingeniería",
+    "company": "PPEP TEC",
+    "period": "2022 — 2026",
+    "description": "Formación en desarrollo de software, bases de datos y metodologías ágiles. Graduación en Junio 2026.",
+    "type": "education"
+  }
+]

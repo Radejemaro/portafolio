@@ -1,0 +1,16 @@
+{
+  "name": "Ramon Macias",
+  "handle": "Radejemaro",
+  "title": "Backend Developer",
+  "location": "Tepic, Nayarit, México",
+  "email": "ramonjmaciasr@gmail.com",
+  "bio": "Backend Developer especializado en Laravel & PHP. Apasionado del vóley (sala y playa), los videojuegos, la tecnología y Pokémon.",
+  "avatar": null,
+  "social": {
+    "github": "https://github.com/Radejemaro",
+    "linkedin": "https://linkedin.com/in/ramon-macias-dev",
+    "instagram": "https://instagram.com/ramonj.mac",
+    "discord": "https://discord.gg/mac_maro_dev"
+  },
+  "resume": "https://drive.google.com/file/d/1fBxgwfZtkJcy8-jJWtEctq0GZHP-l6PW/view"
+}
