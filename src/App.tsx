@@ -1,6 +1,6 @@
 import { LangProvider } from "./i18n/useLang"
 import Navbar from "./components/Navbar"
-import Breadcrumbs from "./components/Breadcrumbs"
+import NavDots from "./components/NavDots"
 import Hero from "./components/Hero"
 import About from "./components/About"
 import Services from "./components/Services"
@@ -14,7 +14,7 @@ function App() {
   return (
     <LangProvider>
       <Navbar />
-      <Breadcrumbs />
+      <NavDots />
       <main>
         <Hero />
         <About />

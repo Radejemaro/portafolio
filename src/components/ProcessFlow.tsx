@@ -1,5 +1,5 @@
-import { useState } from "react"
-import { motion, AnimatePresence, useReducedMotion } from "motion/react"
+import { useState, useEffect, useCallback } from "react"
+import { useReducedMotion } from "motion/react"
 import { useLang } from "../i18n/useLang"
 
 export type Step = {
@@ -12,123 +12,151 @@ type ProcessFlowProps = {
   process: Step[]
 }
 
+const stepColors = ["var(--fire)", "var(--electric)", "var(--water)", "var(--grass)"]
+
+function stepLabel(s: Step, t: (k: string) => string) {
+  return s.step === "Problema" || s.step === "Problem"
+    ? t("projects.problema")
+    : s.step === "Enfoque" || s.step === "Approach"
+      ? t("projects.enfoque")
+      : s.step === "Solución" || s.step === "Solution"
+        ? t("projects.solucion")
+        : s.step === "Tecnologías" || s.step === "Technologies"
+          ? t("projects.tecnologias")
+          : s.step
+}
+
 export default function ProcessFlow({ process }: ProcessFlowProps) {
-  const { t } = useLang()
   const [open, setOpen] = useState(false)
+  const [selected, setSelected] = useState(0)
+  const { t } = useLang()
   const reduce = useReducedMotion()
+
+  useEffect(() => {
+    if (open) {
+      document.body.style.overflow = "hidden"
+    } else {
+      document.body.style.overflow = ""
+    }
+    return () => {
+      document.body.style.overflow = ""
+    }
+  }, [open])
+
+  const handleKey = useCallback(
+    (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false)
+    },
+    [],
+  )
+
+  useEffect(() => {
+    if (open) window.addEventListener("keydown", handleKey)
+    return () => window.removeEventListener("keydown", handleKey)
+  }, [open, handleKey])
 
   if (process.length === 0) return null
 
-  const stepColors = ["var(--fire)", "var(--electric)", "var(--water)", "var(--grass)"]
-
-  function stepLabel(s: Step) {
-    return s.step === "Problema" || s.step === "Problem"
-      ? t("projects.problema")
-      : s.step === "Enfoque" || s.step === "Approach"
-        ? t("projects.enfoque")
-        : s.step === "Solución" || s.step === "Solution"
-          ? t("projects.solucion")
-          : s.step === "Tecnologías" || s.step === "Technologies"
-            ? t("projects.tecnologias")
-            : s.step
-  }
-
   return (
-    <div className="mt-4">
-      <button
-        onClick={() => setOpen(!open)}
-        className="text-xs font-mono transition-colors"
-        style={{ color: "var(--muted)" }}
-      >
-        {open ? "▲" : "▼"} {t("projects.detalle")}
-      </button>
+    <>
+      <style>{`@keyframes modal-in { from { transform: scale(0.96); opacity: 0; } to { transform: scale(1); opacity: 1; } } @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }`}</style>
+      <div className="mt-3">
+        <button
+          onClick={() => {
+            setSelected(0)
+            setOpen(true)
+          }}
+          className="inline-flex items-center gap-1.5 text-xs font-mono transition-colors hover:text-[var(--fire)]"
+          style={{ color: "var(--muted)" }}
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <polygon points="12 2 22 7 22 17 12 22 2 17 2 7" />
+            <line x1="12" y1="2" x2="12" y2="22" />
+          </svg>
+          {t("projects.detalle")}
+        </button>
+      </div>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={reduce ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={reduce ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden"
+      {open && (
+        <div
+          className="fixed inset-0 z-[60] flex items-center justify-center p-4"
+          style={{
+            backgroundColor: reduce ? "color-mix(in oklch, var(--bg) 85%, transparent)" : "color-mix(in oklch, var(--bg) 80%, transparent)",
+            backdropFilter: reduce ? "none" : "blur(8px)",
+            animation: reduce ? "none" : "fade-in 150ms ease-out forwards",
+          }}
+          onClick={() => setOpen(false)}
+        >
+          <div
+            className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border p-6 md:p-8"
+            style={{
+              backgroundColor: "var(--elevated)",
+              borderColor: "var(--border)",
+              transform: reduce ? "none" : "scale(0.96)",
+              opacity: reduce ? 1 : 0,
+              animation: reduce ? "none" : "modal-in 200ms ease-out forwards",
+            }}
+            onClick={(e) => e.stopPropagation()}
           >
-            <div className="mt-4 md:hidden">
-              <div className="relative pl-7">
-                <div className="absolute left-[7px] top-2 bottom-2 w-px" style={{ backgroundColor: stepColors[0] + "40" }} />
-                {process.map((s, i) => (
-                  <div key={i} className="relative pb-5 last:pb-0">
-                    <div
-                      className="absolute left-0 top-1.5 w-[15px] h-[15px] rounded-full border-2 flex items-center justify-center"
-                      style={{ borderColor: stepColors[i], backgroundColor: stepColors[i] + "20" }}
-                    >
-                      <div className="w-[5px] h-[5px] rounded-full" style={{ backgroundColor: stepColors[i] }} />
-                    </div>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.15em]" style={{ color: stepColors[i] }}>
-                      {stepLabel(s)}
-                    </span>
-                    {s.detail && <p className="mt-1 text-xs leading-relaxed" style={{ color: "var(--muted)" }}>{t(s.detail)}</p>}
-                    {s.tags && s.tags.length > 0 && (
-                      <div className="mt-1.5 flex flex-wrap gap-1">
-                        {s.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="text-[10px] px-1.5 py-0.5 rounded font-mono"
-                            style={{ backgroundColor: stepColors[i] + "15", color: stepColors[i] }}
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
+            <button
+              onClick={() => setOpen(false)}
+              className="absolute top-4 right-4 w-7 h-7 rounded-full flex items-center justify-center text-sm transition-colors hover:bg-[var(--border)]"
+              style={{ color: "var(--muted)" }}
+              aria-label="Close"
+            >
+              ✕
+            </button>
+
+            <div className="flex gap-2 md:gap-3 overflow-x-auto pb-2 -mx-2 px-2 snap-x snap-mandatory scroll-smooth">
+              {process.map((s, i) => {
+                const active = i === selected
+                return (
+                  <button
+                    key={i}
+                    onClick={() => setSelected(i)}
+                    className="snap-start shrink-0 w-32 md:w-36 p-3 rounded-xl border text-left transition-all duration-200"
+                    style={{
+                      borderColor: active ? stepColors[i] : "var(--border)",
+                      backgroundColor: active
+                        ? `color-mix(in oklch, ${stepColors[i]} 10%, transparent)`
+                        : "transparent",
+                    }}
+                  >
+                    <span
+                      className="inline-block w-2 h-2 rounded-full mb-2"
+                      style={{ backgroundColor: stepColors[i] }}
+                    />
+                    <p className="text-xs font-mono leading-tight" style={{ color: active ? stepColors[i] : "var(--ink)" }}>
+                      {stepLabel(s, t)}
+                    </p>
+                  </button>
+                )
+              })}
             </div>
 
-            <div className="hidden md:block mt-6">
-              <div className="relative flex items-start justify-between">
-                <svg
-                  className="absolute top-3 left-0 w-full h-px pointer-events-none"
-                  style={{ overflow: "visible" }}
-                >
-                  <line x1="0" y1="0" x2="100%" y2="0" stroke={stepColors[0] + "40"} strokeWidth="1" strokeDasharray="4 3" />
-                </svg>
-                {process.map((s, i) => (
-                  <div key={i} className="flex-1 flex flex-col items-center text-center relative px-2">
-                    <div
-                      className="w-6 h-6 rounded-full border-2 flex items-center justify-center relative z-10"
-                      style={{ borderColor: stepColors[i], backgroundColor: stepColors[i] + "20" }}
+            <div className="mt-5 pt-4 border-t" style={{ borderColor: "var(--border)" }}>
+              {process[selected]?.detail && (
+                <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+                  {t(process[selected].detail)}
+                </p>
+              )}
+              {process[selected]?.tags && process[selected].tags!.length > 0 && (
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {process[selected].tags!.map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-[11px] px-2 py-0.5 rounded font-mono"
+                      style={{ backgroundColor: stepColors[selected] + "15", color: stepColors[selected] }}
                     >
-                      <div className="w-2 h-2 rounded-full" style={{ backgroundColor: stepColors[i] }} />
-                    </div>
-                    <span className="mt-2 font-mono text-[10px] uppercase tracking-[0.15em]" style={{ color: stepColors[i] }}>
-                      {stepLabel(s)}
+                      {tag}
                     </span>
-                    {s.detail && (
-                      <p className="mt-1 text-[11px] leading-relaxed" style={{ color: "var(--muted)" }}>
-                        {t(s.detail)}
-                      </p>
-                    )}
-                    {s.tags && s.tags.length > 0 && (
-                      <div className="mt-1.5 flex flex-wrap gap-1 justify-center">
-                        {s.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="text-[10px] px-1.5 py-0.5 rounded font-mono"
-                            style={{ backgroundColor: stepColors[i] + "15", color: stepColors[i] }}
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+              )}
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+          </div>
+        </div>
+      )}
+    </>
   )
 }
