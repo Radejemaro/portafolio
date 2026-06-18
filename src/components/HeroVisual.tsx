@@ -7,105 +7,93 @@ export default function HeroVisual() {
     <div className="relative w-72 h-72 md:w-80 md:h-80 flex items-center justify-center">
       <svg viewBox="0 0 300 300" className="w-full h-full">
         <defs>
-          <radialGradient id="coffee-bg">
-            <stop offset="0%" stopColor="var(--fire)" stopOpacity="0.15" />
-            <stop offset="50%" stopColor="var(--electric)" stopOpacity="0.08" />
+          <radialGradient id="badge-bg">
+            <stop offset="0%" stopColor="var(--elevated)" stopOpacity="0.6" />
+            <stop offset="100%" stopColor="var(--elevated)" stopOpacity="0.95" />
+          </radialGradient>
+          <radialGradient id="ball-glow">
+            <stop offset="0%" stopColor="var(--fire)" stopOpacity="0.08" />
+            <stop offset="60%" stopColor="var(--electric)" stopOpacity="0.04" />
             <stop offset="100%" stopColor="var(--water)" stopOpacity="0" />
           </radialGradient>
-          <linearGradient id="steam-grad" x1="0" y1="1" x2="0" y2="0">
-            <stop offset="0%" stopColor="var(--fire)" stopOpacity="0" />
-            <stop offset="40%" stopColor="var(--electric)" stopOpacity="0.6" />
-            <stop offset="100%" stopColor="var(--water)" stopOpacity="0" />
-          </linearGradient>
         </defs>
 
-        <circle cx="150" cy="150" r="140" fill="url(#coffee-bg)" />
-
-        <circle cx="150" cy="200" r="42" fill="none" stroke="var(--fire)" strokeWidth="1" opacity="0.2" />
-
-        <path
-          d="M 130 195 L 150 75 L 170 195 Z"
-          fill="none"
-          stroke="var(--fire)"
-          strokeWidth="1.5"
-          strokeLinejoin="round"
-          opacity="0.5"
-        />
-
-        <path
-          d="M 145 195 Q 150 210 155 195"
-          fill="none"
-          stroke="var(--fire)"
-          strokeWidth="1"
-          opacity="0.3"
-        />
-        <path
-          d="M 140 197 Q 150 215 160 197"
-          fill="none"
-          stroke="var(--fire)"
-          strokeWidth="1"
-          opacity="0.2"
-        />
-
-        <g opacity="0.5">
-          {[0, 1, 2].map((i) => {
-            const x = 134 + i * 32
-            const delay = reduce ? 0 : i * 0.4
-            return (
-              <path
-                key={i}
-                d={`M ${x} 160 Q ${x - 8} 140 ${x} 120 Q ${x + 8} 100 ${x} 80`}
-                fill="none"
-                stroke="var(--electric)"
-                strokeWidth="1"
-                strokeLinecap="round"
-                opacity={reduce ? 0.25 : undefined}
-                style={{
-                  strokeDasharray: reduce ? "none" : "60 60",
-                  strokeDashoffset: reduce ? 0 : undefined,
-                  animation: reduce
-                    ? "none"
-                    : `steam-rise 3s ease-in-out infinite ${delay}s`,
-                }}
-              />
-            )
-          })}
-        </g>
+        <circle cx="150" cy="150" r="138" fill="url(#badge-bg)" stroke="var(--border)" strokeWidth="1" />
 
         {!reduce && (
-          <g opacity="0.3">
-            <text x="122" y="90" fontSize="7" fontFamily="monospace" fill="var(--water)" opacity="0.5">
-              {`{ }`}
-            </text>
-            <text x="159" y="120" fontSize="6" fontFamily="monospace" fill="var(--water)" opacity="0.3">
-              {`/>`}
-            </text>
-          </g>
+          <circle
+            cx="150" cy="150" r="138"
+            fill="none" stroke="var(--fire)" strokeWidth="0.5" opacity="0.15"
+            style={{ transformOrigin: "150px 150px", animation: "spin-slow 30s linear infinite" }}
+          />
         )}
 
-        <circle cx="130" cy="200" r="2" fill="var(--fire)" opacity="0.4" />
-        <circle cx="170" cy="200" r="2" fill="var(--electric)" opacity="0.4" />
-        <circle cx="150" cy="205" r="1.5" fill="var(--water)" opacity="0.3" />
+        <circle cx="150" cy="150" r="75" fill="url(#ball-glow)" stroke="var(--border)" strokeWidth="0.8" />
+
+        <path d="M 150 75 Q 180 150 150 225" fill="none" stroke="var(--fire)" strokeWidth="1.5" strokeLinecap="round" />
+
+        <path d="M 75 150 Q 150 180 225 150" fill="none" stroke="var(--water)" strokeWidth="1.5" strokeLinecap="round" />
+
+        <polyline
+          points="198,108 180,130 166,123 148,155 134,147 116,180 102,195"
+          fill="none" stroke="var(--electric)" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round"
+          style={reduce ? {} : { animation: "bolt-pulse 3s ease-in-out infinite" }}
+        />
+
+        <path
+          d="M 35 252 Q 150 35 265 38"
+          fill="none" stroke="var(--electric)" strokeWidth="1" strokeDasharray="7 6" opacity="0.35"
+        />
 
         {!reduce && (
-          <g style={{ transformOrigin: "150px 150px", animation: "pulse-glow 4s ease-in-out infinite" }}>
-            <circle cx="150" cy="150" r="50" fill="none" stroke="var(--fire)" strokeWidth="0.5" opacity="0.15" />
-          </g>
+          <circle r="3.5" fill="var(--fire)" opacity="0.7"
+            style={{ offsetPath: "path('M 35 252 Q 150 35 265 38')", offsetDistance: "0%", animation: "move-ball 4s linear infinite" }}
+          />
+        )}
+
+        <path d="M 70 215 L 90 215 L 90 200" fill="none" stroke="var(--water)" strokeWidth="0.8" opacity="0.3" strokeLinejoin="round" />
+        <circle cx="70" cy="215" r="2.5" fill="var(--fire)" opacity="0.5" style={reduce ? {} : { animation: "node-pulse 2.5s ease-in-out infinite 0s" }} />
+        <circle cx="90" cy="200" r="2" fill="var(--water)" opacity="0.4" style={reduce ? {} : { animation: "node-pulse 2.5s ease-in-out infinite 1.2s" }} />
+
+        <path d="M 230 85 L 210 85 L 210 100" fill="none" stroke="var(--water)" strokeWidth="0.8" opacity="0.3" strokeLinejoin="round" />
+        <circle cx="230" cy="85" r="2.5" fill="var(--fire)" opacity="0.5" style={reduce ? {} : { animation: "node-pulse 2.5s ease-in-out infinite 0.6s" }} />
+        <circle cx="210" cy="100" r="2" fill="var(--water)" opacity="0.4" style={reduce ? {} : { animation: "node-pulse 2.5s ease-in-out infinite 1.8s" }} />
+
+        {!reduce && (
+          <>
+            <line x1="85" y1="88" x2="100" y2="98" stroke="var(--fire)" strokeWidth="0.8" opacity="0.2" strokeLinecap="round" />
+            <line x1="78" y1="98" x2="93" y2="108" stroke="var(--fire)" strokeWidth="0.8" opacity="0.15" strokeLinecap="round" />
+            <line x1="215" y1="212" x2="200" y2="202" stroke="var(--fire)" strokeWidth="0.8" opacity="0.2" strokeLinecap="round" />
+            <line x1="222" y1="202" x2="207" y2="192" stroke="var(--fire)" strokeWidth="0.8" opacity="0.15" strokeLinecap="round" />
+          </>
+        )}
+
+        <text
+          x="150" y="165" textAnchor="middle"
+          fontFamily="system-ui,-apple-system,sans-serif" fontWeight="800" fontSize="34"
+          fill="var(--ink)" opacity="0.12"
+          style={{ pointerEvents: "none", userSelect: "none" }}
+        >
+          R
+        </text>
+
+        <circle cx="150" cy="268" r="6" fill="none" stroke="var(--fire)" strokeWidth="1.5" opacity="0.3" />
+        <path d="M 146 268 Q 150 263 154 268" fill="none" stroke="var(--electric)" strokeWidth="1.5" opacity="0.3" strokeLinecap="round" />
+
+        {!reduce && (
+          <circle
+            cx="150" cy="268" r="4" fill="var(--fire)" opacity="0.2"
+            style={{ animation: "node-pulse 3s ease-in-out infinite 0.3s" }}
+          />
         )}
       </svg>
 
       {!reduce && (
         <style>{`
-          @keyframes steam-rise {
-            0% { stroke-dashoffset: 60; opacity: 0; }
-            20% { opacity: 0.6; }
-            80% { opacity: 0.2; }
-            100% { stroke-dashoffset: 0; opacity: 0; }
-          }
-          @keyframes pulse-glow {
-            0%, 100% { transform: scale(1); opacity: 0.15; }
-            50% { transform: scale(1.1); opacity: 0.3; }
-          }
+          @keyframes spin-slow { to { transform: rotate(360deg); } }
+          @keyframes bolt-pulse { 0%,100% { opacity: 0.6; } 50% { opacity: 1; } }
+          @keyframes move-ball { 0% { offset-distance: 0%; } 100% { offset-distance: 100%; } }
+          @keyframes node-pulse { 0%,100% { opacity: 0.3; r: 2; } 50% { opacity: 0.8; r: 3; } }
         `}</style>
       )}
     </div>
