@@ -36,9 +36,10 @@ export default function Contact() {
           transition={{ duration: 0.4, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-md mx-auto mt-10"
         >
-          <input type="hidden" name="access_key" value="TU_ACCESS_KEY_DE_WEB3FORMS" />
+          <input type="hidden" name="access_key" value={import.meta.env.VITE_WEB3FORMS_KEY || "TU_ACCESS_KEY_DE_WEB3FORMS"} />
           <input type="hidden" name="subject" value="Nuevo contacto desde portafolio" />
           <input type="hidden" name="from_name" value="Portafolio Web" />
+          <input type="checkbox" name="bot-field" className="hidden" style={{ display: "none" }} tabIndex={-1} autoComplete="off" />
 
           <div className="flex items-center justify-center gap-2 mb-8">
             {[1, 2, 3].map((s) => (
@@ -110,7 +111,7 @@ export default function Contact() {
                     borderColor: "var(--border)",
                   }}
                 >
-                  <input type="radio" name="project_type" value={pt} className="accent-fire" />
+                  <input type="radio" name="project_type" value={pt} className="accent-[var(--fire)]" />
                   <span className="text-sm" style={{ color: "var(--ink)" }}>{t(pt)}</span>
                 </label>
               ))}

@@ -15,15 +15,15 @@ export default function HeroVisual() {
             </radialGradient>
           </defs>
           <circle cx="200" cy="200" r="180" fill="url(#static-bg)" />
-          <polygon
-            points="200,25 324,76 375,200 324,324 200,375 76,324 25,200 76,76"
-            fill="none" stroke="var(--fire)" strokeWidth="1" opacity="0.4"
-          />
-          <polygon
-            points="200,70 313,135 313,265 200,330 87,265 87,135"
-            fill="none" stroke="var(--electric)" strokeWidth="1" opacity="0.4"
-          />
-          <circle cx="200" cy="200" r="24" fill="var(--fire)" opacity="0.5" />
+          <polygon points="200,25 324,76 375,200 324,324 200,375 76,324 25,200 76,76" fill="none" stroke="var(--fire)" strokeWidth="1" opacity="0.35" />
+          <polygon points="200,70 313,135 313,265 200,330 87,265 87,135" fill="none" stroke="var(--electric)" strokeWidth="1" opacity="0.35" />
+          <polygon points="200,157 237,178 237,222 200,243 163,222 163,178" fill="none" stroke="var(--fire)" strokeWidth="1" opacity="0.35" />
+          <path d="M 30 350 Q 200 50 370 30" fill="none" stroke="var(--electric)" strokeWidth="1.5" strokeDasharray="5 5" opacity="0.4" />
+          <circle cx="200" cy="200" r="30" fill="var(--fire)" opacity="0.25" />
+          <circle cx="200" cy="200" r="6" fill="var(--fire)" opacity="0.6" />
+          <polyline points="120,120 135,145 125,150 145,175 135,180 155,205" fill="none" stroke="var(--electric)" strokeWidth="1.5" opacity="0.5" />
+          <path d="M 50 85 L 85 85 L 85 30" fill="none" stroke="var(--water)" strokeWidth="0.75" opacity="0.35" />
+          <path d="M 350 315 L 315 315 L 315 370" fill="none" stroke="var(--water)" strokeWidth="0.75" opacity="0.35" />
         </svg>
       </div>
     )
@@ -40,6 +40,22 @@ export default function HeroVisual() {
         @keyframes pulse-center {
           0%, 100% { opacity: 0.35; transform: scale(1); }
           50% { opacity: 0.85; transform: scale(1.18); }
+        }
+        @keyframes ball-move {
+          0% { offset-distance: 0%; }
+          100% { offset-distance: 100%; }
+        }
+        @keyframes ball-breathe {
+          0%, 100% { opacity: 0.4; r: 3; }
+          50% { opacity: 0.9; r: 4.5; }
+        }
+        @keyframes bolt-glow {
+          0%, 100% { opacity: 0.4; }
+          50% { opacity: 0.85; }
+        }
+        @keyframes node-pulse {
+          0%, 100% { opacity: 0.3; r: 1.5; }
+          50% { opacity: 0.8; r: 2.5; }
         }
       `}</style>
       <svg viewBox="0 0 400 400" className="w-full h-full">
@@ -89,6 +105,12 @@ export default function HeroVisual() {
           <line x1="200" y1="330" x2="200" y2="286" stroke="var(--electric)" strokeWidth="0.5" opacity="0.3" />
           <line x1="87" y1="265" x2="125" y2="243" stroke="var(--electric)" strokeWidth="0.5" opacity="0.3" />
           <line x1="87" y1="135" x2="125" y2="157" stroke="var(--electric)" strokeWidth="0.5" opacity="0.3" />
+
+          <polyline
+            points="170,130 180,150 172,155 188,175 180,180 196,200"
+            fill="none" stroke="var(--electric)" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" opacity="0.5"
+            style={{ animation: "bolt-glow 2.5s ease-in-out infinite" }}
+          />
         </g>
 
         <g style={{ transformOrigin: "200px 200px", animation: "spin-fast 12s linear infinite" }}>
@@ -110,6 +132,28 @@ export default function HeroVisual() {
         <line x1="345" y1="290" x2="345" y2="290" stroke="var(--fire)" strokeWidth="4" strokeLinecap="round" opacity="0.6" />
         <line x1="70" y1="310" x2="70" y2="310" stroke="var(--electric)" strokeWidth="3" strokeLinecap="round" opacity="0.5" />
         <line x1="330" y1="90" x2="330" y2="90" stroke="var(--electric)" strokeWidth="3" strokeLinecap="round" opacity="0.5" />
+
+        <circle r="3.5" fill="var(--fire)" opacity="0.8"
+          style={{ offsetPath: "path('M 30 350 Q 200 50 370 30')", offsetDistance: "0%", animation: "ball-move 5s linear infinite" }}
+        />
+        <path d="M 30 350 Q 200 50 370 30" fill="none" stroke="var(--electric)" strokeWidth="1" strokeDasharray="4 4" opacity="0.3" />
+
+        <polyline
+          points="120,120 135,145 125,150 145,175 135,180 155,205"
+          fill="var(--electric)" fillOpacity="0.08"
+          stroke="var(--electric)" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" opacity="0.6"
+          style={{ animation: "bolt-glow 3s ease-in-out infinite" }}
+        />
+
+        <path d="M 50 85 L 82 85 L 82 30" fill="none" stroke="var(--water)" strokeWidth="1" opacity="0.3" strokeLinejoin="round" />
+        <circle cx="50" cy="85" r="2" fill="var(--electric)" opacity="0.6" style={{ animation: "node-pulse 3s ease-in-out infinite 0s" }} />
+        <circle cx="82" cy="85" r="1.5" fill="var(--fire)" opacity="0.4" style={{ animation: "node-pulse 3s ease-in-out infinite 1s" }} />
+        <circle cx="82" cy="30" r="2" fill="var(--electric)" opacity="0.6" style={{ animation: "node-pulse 3s ease-in-out infinite 2s" }} />
+
+        <path d="M 350 315 L 318 315 L 318 370" fill="none" stroke="var(--water)" strokeWidth="1" opacity="0.3" strokeLinejoin="round" />
+        <circle cx="350" cy="315" r="2" fill="var(--electric)" opacity="0.6" style={{ animation: "node-pulse 3s ease-in-out infinite 1.5s" }} />
+        <circle cx="318" cy="315" r="1.5" fill="var(--fire)" opacity="0.4" style={{ animation: "node-pulse 3s ease-in-out infinite 0.5s" }} />
+        <circle cx="318" cy="370" r="2" fill="var(--electric)" opacity="0.6" style={{ animation: "node-pulse 3s ease-in-out infinite 2.5s" }} />
 
         <g style={{ transformOrigin: "200px 200px", animation: "orbit-a 10s linear infinite" }}>
           <circle cx="200" cy="45" r="3" fill="var(--fire)" opacity="0.7" />
