@@ -1,44 +1,52 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Geist Variable", "Inter", system-ui, sans-serif;
-  --font-mono: "Geist Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Geist Variable", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
 
-  --color-pkmn-fire: #ee4444;
-  --color-pkmn-electric: #ffde34;
-  --color-pkmn-water: #6390f0;
-  --color-pkmn-grass: #7ac74c;
-  --color-pkmn-psychic: #f95587;
+  --color-brand-fire: var(--fire);
+  --color-brand-electric: var(--electric);
+  --color-brand-water: var(--water);
+  --color-brand-grass: var(--grass);
 
-  --color-volley-sand: #e8c696;
-  --color-volley-ocean: #1a6b8a;
-  --color-volley-court: #2d8fbc;
+  --color-pkmn-fire: var(--fire);
+  --color-pkmn-electric: var(--electric);
+  --color-pkmn-water: var(--water);
+  --color-pkmn-grass: var(--grass);
 
   --color-surface: var(--bg);
-  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-elevated: var(--elevated);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-border: var(--border);
 }
 
 :root {
-  --bg: #fafafa;
-  --surface: #f4f4f6;
-  --surface-elevated: #ffffff;
-  --ink: #18181b;
-  --muted: #71717a;
-  --border: #e4e4e7;
-  --nav-bg: #fafafae6;
+  --bg: oklch(0.97 0.012 85);
+  --elevated: oklch(0.99 0.008 85);
+  --ink: oklch(0.12 0.015 280);
+  --muted: oklch(0.45 0.02 280);
+  --border: oklch(0.85 0.015 85);
+  --nav-bg: oklch(0.97 0.012 85 / 0.75);
+  --fire: oklch(0.58 0.22 30);
+  --electric: oklch(0.75 0.18 95);
+  --water: oklch(0.55 0.15 250);
+  --grass: oklch(0.6 0.18 145);
+  --brand-glow: oklch(0.58 0.22 30 / 0.15);
 }
 
 [data-theme="dark"] {
-  --bg: #0f0f14;
-  --surface: #0a0a0f;
-  --surface-elevated: #1a1a24;
-  --ink: #f4f4f6;
-  --muted: #a1a1aa;
-  --border: #ffffff14;
-  --nav-bg: #0f0f14e6;
+  --bg: oklch(0.1 0.025 260);
+  --elevated: oklch(0.14 0.03 260);
+  --ink: oklch(0.94 0.01 280);
+  --muted: oklch(0.6 0.025 280);
+  --border: oklch(0.25 0.035 260);
+  --nav-bg: oklch(0.1 0.025 260 / 0.75);
+  --fire: oklch(0.6 0.22 30);
+  --electric: oklch(0.78 0.18 95);
+  --water: oklch(0.58 0.18 250);
+  --grass: oklch(0.62 0.18 145);
+  --brand-glow: oklch(0.6 0.22 30 / 0.12);
 }
 
 @layer base {
@@ -49,16 +57,66 @@
   body {
     background-color: var(--bg);
     color: var(--muted);
-    transition: background-color 0.3s, color 0.3s;
+    transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out);
   }
 
   ::selection {
-    background-color: var(--color-pkmn-fire);
-    color: #fff;
+    background-color: var(--fire);
+    color: oklch(1 0 0);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-pkmn-fire);
+    outline: 2px solid var(--fire);
     outline-offset: 2px;
   }
+}
+
+@utility btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.5rem 0.625rem 1.5rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s var(--ease-out);
+  background-color: var(--fire);
+  color: white;
+  &:hover {
+    background-color: color-mix(in oklch, var(--fire) 85%, transparent);
+  }
+  &:active {
+    scale: 0.97;
+  }
+}
+
+@utility btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.5rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  transition: all 0.2s var(--ease-out);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  &:hover {
+    color: var(--ink);
+    border-color: var(--muted);
+  }
+  &:active {
+    scale: 0.97;
+  }
+}
+
+@utility btn-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 9999px;
+  background-color: rgba(255 255 255 / 0.2);
+  transition: all 0.2s var(--ease-out);
+  group-hover:translate-x-0.5 group-hover:-translate-y-0.5;
 }

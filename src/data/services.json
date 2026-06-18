@@ -1,0 +1,30 @@
+[
+  {
+    "id": "fullstack",
+    "titleKey": "services.fullstack.title",
+    "descKey": "services.fullstack.desc",
+    "icon": "code",
+    "tags": ["React", "TypeScript", "Node.js", "PHP", "Laravel"]
+  },
+  {
+    "id": "qa",
+    "titleKey": "services.qa.title",
+    "descKey": "services.qa.desc",
+    "icon": "test",
+    "tags": ["Postman", "Manual Testing", "Jira", "API Testing"]
+  },
+  {
+    "id": "itops",
+    "titleKey": "services.itops.title",
+    "descKey": "services.itops.desc",
+    "icon": "server",
+    "tags": ["Linux", "Docker", "Active Directory", "Monitoring"]
+  },
+  {
+    "id": "design",
+    "titleKey": "services.design.title",
+    "descKey": "services.design.desc",
+    "icon": "palette",
+    "tags": ["Figma", "Design Systems", "Prototyping", "UI/UX"]
+  }
+]
