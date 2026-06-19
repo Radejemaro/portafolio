@@ -21,6 +21,8 @@
   --color-border: var(--border);
 }
 
+/* ponytail: OKLCH colour system. Light/dark themes via [data-theme] on <html>.
+   fire/electric/water/grass = Pokémon starter types (fire=passion, water=technical depth, electric=energy) */
 :root {
   --bg: oklch(0.97 0.012 85);
   --elevated: oklch(0.99 0.008 85);
@@ -88,6 +90,7 @@
   }
 }
 
+/* ponytail: custom utility classes for reusable button styles — no component needed */
 @utility btn-primary {
   display: inline-flex;
   align-items: center;

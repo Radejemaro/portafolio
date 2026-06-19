@@ -13,6 +13,7 @@ const phrases = [
 
 export default function Hero() {
   const { t } = useLang()
+  // ponytail: pre-resolve translations once, avoids re-calling t() every 80ms tick
   const resolved = phrases.map((k) => t(k))
   const [displayText, setDisplayText] = useState("")
   const [phraseIndex, setPhraseIndex] = useState(0)
@@ -20,6 +21,8 @@ export default function Hero() {
   const [isDeleting, setIsDeleting] = useState(false)
   const [isPaused, setIsPaused] = useState(false)
 
+  // Typewriter state machine: typing → complete → 2s pause → deleting → empty → next phrase
+  // Write speed: 80ms/char, delete speed: 40ms/char
   useEffect(() => {
     if (isPaused) {
       const timeout = setTimeout(() => {

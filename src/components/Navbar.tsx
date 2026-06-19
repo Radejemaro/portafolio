@@ -40,6 +40,7 @@ export default function Navbar() {
                   className="group relative text-sm text-muted hover:text-ink transition-colors duration-200"
                 >
                   {t(link.key)}
+                  {/* ponytail: clip-path underline slides in on hover — no extra elements needed */}
                   <span
                     className="absolute inset-x-0 -bottom-0.5 h-px transition-all duration-300 [clip-path:inset(0_100%_0_0)] group-hover:[clip-path:inset(0_0_0_0)]"
                     style={{ backgroundColor: "var(--ink)" }}
@@ -57,6 +58,7 @@ export default function Navbar() {
               {lang === "es" ? "EN" : "ES"}
             </button>
             <ThemeToggle />
+            {/* ponytail: 3-span hamburger — CSS transforms for X animation, no icon toggle */}
             <button
               onClick={() => setMenuOpen(!menuOpen)}
               className="md:hidden relative w-6 h-6 flex items-center justify-center"

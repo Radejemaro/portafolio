@@ -3,6 +3,7 @@ import { motion } from "motion/react"
 
 type Theme = "light" | "dark"
 
+// ponytail: resolve initial theme from localStorage → system preference → dark default
 function getInitialTheme(): Theme {
   if (typeof window === "undefined") return "dark"
   const stored = localStorage.getItem("theme") as Theme | null
@@ -13,6 +14,7 @@ function getInitialTheme(): Theme {
 export default function ThemeToggle() {
   const [theme, setThemeState] = useState<Theme>(getInitialTheme)
 
+  // Sync theme to DOM and persist; anti-flash script in index.html reads localStorage pre-mount
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme)
     localStorage.setItem("theme", theme)
@@ -26,6 +28,7 @@ export default function ThemeToggle() {
       aria-label={`Cambiar a modo ${theme === "dark" ? "claro" : "oscuro"}`}
       className="text-muted hover:text-ink transition-colors text-lg leading-none"
     >
+      {/* ponytail: key={theme} triggers mount/unmount swap animation on toggle */}
       <motion.div
         key={theme}
         initial={{ rotate: -90, opacity: 0 }}

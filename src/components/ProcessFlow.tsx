@@ -1,3 +1,4 @@
+// Modal process viewer: opens overlay with step cards. No layout shift vs inline expand.
 import { useState, useEffect, useCallback } from "react"
 import { useReducedMotion } from "motion/react"
 import { useLang } from "../i18n/useLang"
@@ -14,6 +15,7 @@ type ProcessFlowProps = {
 
 const stepColors = ["var(--fire)", "var(--electric)", "var(--water)", "var(--grass)"]
 
+// ponytail: maps known step names to i18n keys; unknown steps pass through as-is
 function stepLabel(s: Step, t: (k: string) => string) {
   return s.step === "Problema" || s.step === "Problem"
     ? t("projects.problema")
@@ -32,6 +34,7 @@ export default function ProcessFlow({ process }: ProcessFlowProps) {
   const { t } = useLang()
   const reduce = useReducedMotion()
 
+  // Lock body scroll while modal is open, restore on close/unmount
   useEffect(() => {
     if (open) {
       document.body.style.overflow = "hidden"
@@ -43,6 +46,7 @@ export default function ProcessFlow({ process }: ProcessFlowProps) {
     }
   }, [open])
 
+  // Close modal on Escape
   const handleKey = useCallback(
     (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false)
@@ -82,6 +86,7 @@ export default function ProcessFlow({ process }: ProcessFlowProps) {
           className="fixed inset-0 z-[60] flex items-center justify-center p-4"
           style={{
             backgroundColor: reduce ? "color-mix(in oklch, var(--bg) 85%, transparent)" : "color-mix(in oklch, var(--bg) 80%, transparent)",
+            // ponytail: backdrop-filter + scale/opacity animation, no motion lib needed for this
             backdropFilter: reduce ? "none" : "blur(8px)",
             animation: reduce ? "none" : "fade-in 150ms ease-out forwards",
           }}

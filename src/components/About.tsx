@@ -2,6 +2,8 @@ import { motion, useReducedMotion } from "motion/react"
 import type { ReactNode } from "react"
 import { useLang } from "../i18n/useLang"
 
+// ponytail: regex alternation for keyword highlighting. Must reset lastIndex after test()
+// because regex has global flag — test() mutates lastIndex on failure
 const highlightPattern = /\b(React\/TypeScript|Node\.js|PHP\/Laravel|Pokémon|vóley|volleyball)\b/gi
 
 function highlightBio(text: string): ReactNode {

@@ -5,6 +5,7 @@ import { useLang } from "../i18n/useLang"
 const projectTypes = ["contact.tipo.dev", "contact.tipo.api", "contact.tipo.qa", "contact.tipo.consulta"]
 
 export default function Contact() {
+  // Multi-step wizard: 1=name+email, 2=project type, 3=message+submit
   const [step, setStep] = useState(1)
   const reduce = useReducedMotion()
   const { t } = useLang()
@@ -36,11 +37,14 @@ export default function Contact() {
           transition={{ duration: 0.4, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-md mx-auto mt-10"
         >
+          {/* ponytail: Web3Forms free tier — env key via VITE_, honeypot field for bot detection */}
           <input type="hidden" name="access_key" value={import.meta.env.VITE_WEB3FORMS_KEY || "TU_ACCESS_KEY_DE_WEB3FORMS"} />
           <input type="hidden" name="subject" value="Nuevo contacto desde portafolio" />
           <input type="hidden" name="from_name" value="Portafolio Web" />
+          {/* Honeypot: hidden checkbox that bots fill but humans don't */}
           <input type="checkbox" name="bot-field" className="hidden" style={{ display: "none" }} tabIndex={-1} autoComplete="off" />
 
+          {/* Step indicators: filled circle if visited, connecting line turns fire after completion */}
           <div className="flex items-center justify-center gap-2 mb-8">
             {[1, 2, 3].map((s) => (
               <div key={s} className="flex items-center gap-2">

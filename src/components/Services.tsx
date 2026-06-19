@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from "motion/react"
 import { useLang } from "../i18n/useLang"
 import servicesData from "../data/services.json"
 
+// ponytail: SVG icon map as ReactNode — no external icon lib needed
 const icons: Record<string, React.ReactNode> = {
   code: (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -34,6 +35,7 @@ const icons: Record<string, React.ReactNode> = {
   ),
 }
 
+// ponytail: static array gives first card double width for visual hierarchy
 const serviceGridSpans = [
   "md:col-span-2",
   "md:col-span-1",

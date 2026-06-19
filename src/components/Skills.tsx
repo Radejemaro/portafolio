@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from "motion/react"
 import { useLang } from "../i18n/useLang"
 import skillsData from "../data/skills.json"
 
+// ponytail: brand colours keyed by skill name — one-to-one map, no external source needed
 const colors: Record<string, string> = {
   React: "#61DAFB", TypeScript: "#3178C6", JavaScript: "#F7DF1E",
   "Tailwind CSS": "#06B6D4", Bootstrap: "#7952B3", HTML5: "#E34F26",
@@ -14,6 +15,7 @@ const colors: Record<string, string> = {
   Agile: "#0052CC", Figma: "#F24E1E", Android: "#3DDC84",
 }
 
+// Shows first letter of skill name on brand-colour background — no icon font required
 function SkillIcon({ name, color }: { name: string; color: string }) {
   return (
     <span

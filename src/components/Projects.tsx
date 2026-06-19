@@ -3,6 +3,7 @@ import { useLang } from "../i18n/useLang"
 import projectsData from "../data/projects.json"
 import ProcessFlow from "./ProcessFlow"
 
+// ponytail: 3 decorative icons mapped to fire/electric/water colours by index
 const decorIcons = [
   <svg key="w" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--fire)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
     <polygon points="12 2 22 7 22 17 12 22 2 17 2 7" />

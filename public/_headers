@@ -1,3 +1,5 @@
+# Security headers applied by Vercel on static file responses
+# CSP allows jsdelivr for fonts, web3forms for form POST, inline styles/scripts for Tailwind + anti-flash
 /*
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff

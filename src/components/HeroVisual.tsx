@@ -1,5 +1,7 @@
 import { useReducedMotion } from "motion/react"
 
+// ponytail: SVG volleyball court as hero visual. Layout uses fire boundary / electric zigzag net / water attack lines.
+// Circuit traces at corners = tech reference. Ball trajectory = spike play. No JS path calculations — pure inline SVG.
 export default function HeroVisual() {
   const reduce = useReducedMotion()
 
@@ -7,93 +9,136 @@ export default function HeroVisual() {
     <div className="relative w-72 h-72 md:w-80 md:h-80 flex items-center justify-center">
       <svg viewBox="0 0 300 300" className="w-full h-full">
         <defs>
-          <radialGradient id="badge-bg">
-            <stop offset="0%" stopColor="var(--elevated)" stopOpacity="0.6" />
-            <stop offset="100%" stopColor="var(--elevated)" stopOpacity="0.95" />
+          <radialGradient id="vcourt-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="var(--fire)" stopOpacity="0.12" />
+            <stop offset="50%" stopColor="var(--electric)" stopOpacity="0.05" />
+            <stop offset="100%" stopColor="var(--bg)" stopOpacity="0" />
           </radialGradient>
-          <radialGradient id="ball-glow">
-            <stop offset="0%" stopColor="var(--fire)" stopOpacity="0.08" />
-            <stop offset="60%" stopColor="var(--electric)" stopOpacity="0.04" />
-            <stop offset="100%" stopColor="var(--water)" stopOpacity="0" />
+          <radialGradient id="vball-fill" cx="38%" cy="32%" r="65%">
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
+            <stop offset="70%" stopColor="#f5efe8" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#e8e0d8" stopOpacity="0.95" />
           </radialGradient>
+          <filter id="vsoft-glow">
+            <feGaussianBlur stdDeviation="1.5" result="blur" />
+            <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
         </defs>
 
-        <circle cx="150" cy="150" r="138" fill="url(#badge-bg)" stroke="var(--border)" strokeWidth="1" />
+        {/* Background glow */}
+        <rect x="28" y="18" width="244" height="264" rx="10" fill="url(#vcourt-glow)" />
 
-        {!reduce && (
-          <circle
-            cx="150" cy="150" r="138"
-            fill="none" stroke="var(--fire)" strokeWidth="0.5" opacity="0.15"
-            style={{ transformOrigin: "150px 150px", animation: "spin-slow 30s linear infinite" }}
-          />
-        )}
+        {/* Court surface */}
+        <rect x="28" y="18" width="244" height="264" rx="6" fill="var(--elevated)" fillOpacity="0.25" />
 
-        <circle cx="150" cy="150" r="75" fill="url(#ball-glow)" stroke="var(--border)" strokeWidth="0.8" />
+        {/* Court boundary */}
+        <rect x="28" y="18" width="244" height="264" rx="6" fill="none" stroke="var(--fire)" strokeWidth="2" opacity="0.7" />
 
-        <path d="M 150 75 Q 180 150 150 225" fill="none" stroke="var(--fire)" strokeWidth="1.5" strokeLinecap="round" />
+        {/* Center line */}
+        <line x1="28" y1="150" x2="272" y2="150" stroke="var(--border)" strokeWidth="1" strokeDasharray="8 6" opacity="0.45" />
 
-        <path d="M 75 150 Q 150 180 225 150" fill="none" stroke="var(--water)" strokeWidth="1.5" strokeLinecap="round" />
-
+        {/* Net — zigzag doubles as lightning bolt (Pokémon reference) */}
         <polyline
-          points="198,108 180,130 166,123 148,155 134,147 116,180 102,195"
-          fill="none" stroke="var(--electric)" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round"
-          style={reduce ? {} : { animation: "bolt-pulse 3s ease-in-out infinite" }}
+          points="26,145 44,151 62,139 80,151 98,139 116,151 134,139 152,151 170,139 188,151 206,139 224,151 242,139 260,151 274,145"
+          fill="none" stroke="var(--electric)" strokeWidth="1.8" opacity="0.8"
+          strokeLinecap="round" strokeLinejoin="round"
+          filter={reduce ? undefined : "url(#vsoft-glow)"}
+          style={reduce ? {} : { animation: "net-pulse 3.5s ease-in-out infinite" }}
         />
 
+        {/* Net posts */}
+        <line x1="28" y1="122" x2="28" y2="178" stroke="var(--muted)" strokeWidth="2.5" opacity="0.5" strokeLinecap="round" />
+        <line x1="272" y1="122" x2="272" y2="178" stroke="var(--muted)" strokeWidth="2.5" opacity="0.5" strokeLinecap="round" />
+
+        {/* Attack lines — water color for technical depth */}
+        <line x1="28" y1="85" x2="272" y2="85" stroke="var(--water)" strokeWidth="1.2" strokeDasharray="12 7" opacity="0.55" />
+        <line x1="28" y1="215" x2="272" y2="215" stroke="var(--water)" strokeWidth="1.2" strokeDasharray="12 7" opacity="0.55" />
+
+        {/* Service zone markers */}
+        <line x1="28" y1="36" x2="272" y2="36" stroke="var(--border)" strokeWidth="0.8" opacity="0.3" />
+        <line x1="28" y1="264" x2="272" y2="264" stroke="var(--border)" strokeWidth="0.8" opacity="0.3" />
+
+        {/* Circuit traces — 4 corners. Tech reference: PCB traces in court bounds */}
+        {/* ponytail: repeated block, map() would be over-engineering for 4 corners */}
+        <path d="M 36 26 L 56 26 L 56 40" fill="none" stroke="var(--water)" strokeWidth="1" opacity="0.35" strokeLinejoin="round" />
+        <circle cx="56" cy="40" r="2.5" fill="var(--fire)" opacity="0.55" />
+        <circle cx="36" cy="26" r="1.5" fill="var(--electric)" opacity="0.4" />
+
+        <path d="M 264 26 L 244 26 L 244 40" fill="none" stroke="var(--water)" strokeWidth="1" opacity="0.35" strokeLinejoin="round" />
+        <circle cx="244" cy="40" r="2.5" fill="var(--fire)" opacity="0.55" />
+        <circle cx="264" cy="26" r="1.5" fill="var(--electric)" opacity="0.4" />
+
+        <path d="M 36 274 L 56 274 L 56 260" fill="none" stroke="var(--water)" strokeWidth="1" opacity="0.35" strokeLinejoin="round" />
+        <circle cx="56" cy="260" r="2.5" fill="var(--fire)" opacity="0.55" />
+        <circle cx="36" cy="274" r="1.5" fill="var(--electric)" opacity="0.4" />
+
+        <path d="M 264 274 L 244 274 L 244 260" fill="none" stroke="var(--water)" strokeWidth="1" opacity="0.35" strokeLinejoin="round" />
+        <circle cx="244" cy="260" r="2.5" fill="var(--fire)" opacity="0.55" />
+        <circle cx="264" cy="274" r="1.5" fill="var(--electric)" opacity="0.4" />
+
+        {/* Spike trajectory — approach arc */}
         <path
-          d="M 35 252 Q 150 35 265 38"
-          fill="none" stroke="var(--electric)" strokeWidth="1" strokeDasharray="7 6" opacity="0.35"
+          d="M 70 40 C 82 72, 88 100, 106 128"
+          fill="none" stroke="var(--fire)" strokeWidth="1.5" strokeDasharray="6 5" opacity="0.4"
+          strokeLinecap="round"
         />
 
-        {!reduce && (
-          <circle r="3.5" fill="var(--fire)" opacity="0.7"
-            style={{ offsetPath: "path('M 35 252 Q 150 35 265 38')", offsetDistance: "0%", animation: "move-ball 4s linear infinite" }}
-          />
-        )}
+        {/* Spike trajectory — landing arc */}
+        <path
+          d="M 106 128 C 124 142, 150 152, 188 168"
+          fill="none" stroke="var(--fire)" strokeWidth="1.2" strokeDasharray="5 5" opacity="0.25"
+          strokeLinecap="round"
+        />
 
-        <path d="M 70 215 L 90 215 L 90 200" fill="none" stroke="var(--water)" strokeWidth="0.8" opacity="0.3" strokeLinejoin="round" />
-        <circle cx="70" cy="215" r="2.5" fill="var(--fire)" opacity="0.5" style={reduce ? {} : { animation: "node-pulse 2.5s ease-in-out infinite 0s" }} />
-        <circle cx="90" cy="200" r="2" fill="var(--water)" opacity="0.4" style={reduce ? {} : { animation: "node-pulse 2.5s ease-in-out infinite 1.2s" }} />
-
-        <path d="M 230 85 L 210 85 L 210 100" fill="none" stroke="var(--water)" strokeWidth="0.8" opacity="0.3" strokeLinejoin="round" />
-        <circle cx="230" cy="85" r="2.5" fill="var(--fire)" opacity="0.5" style={reduce ? {} : { animation: "node-pulse 2.5s ease-in-out infinite 0.6s" }} />
-        <circle cx="210" cy="100" r="2" fill="var(--water)" opacity="0.4" style={reduce ? {} : { animation: "node-pulse 2.5s ease-in-out infinite 1.8s" }} />
-
+        {/* Speed lines — Haikyū!! intensity reference, only on !reduce */}
         {!reduce && (
           <>
-            <line x1="85" y1="88" x2="100" y2="98" stroke="var(--fire)" strokeWidth="0.8" opacity="0.2" strokeLinecap="round" />
-            <line x1="78" y1="98" x2="93" y2="108" stroke="var(--fire)" strokeWidth="0.8" opacity="0.15" strokeLinecap="round" />
-            <line x1="215" y1="212" x2="200" y2="202" stroke="var(--fire)" strokeWidth="0.8" opacity="0.2" strokeLinecap="round" />
-            <line x1="222" y1="202" x2="207" y2="192" stroke="var(--fire)" strokeWidth="0.8" opacity="0.15" strokeLinecap="round" />
+            <line x1="82" y1="76" x2="96" y2="96" stroke="var(--fire)" strokeWidth="1" opacity="0.3" strokeLinecap="round" />
+            <line x1="86" y1="64" x2="104" y2="86" stroke="var(--fire)" strokeWidth="0.7" opacity="0.2" strokeLinecap="round" />
+            <line x1="74" y1="86" x2="90" y2="106" stroke="var(--fire)" strokeWidth="0.7" opacity="0.15" strokeLinecap="round" />
+            <line x1="126" y1="140" x2="140" y2="150" stroke="var(--fire)" strokeWidth="0.8" opacity="0.2" strokeLinecap="round" />
+            <line x1="134" y1="134" x2="150" y2="144" stroke="var(--fire)" strokeWidth="0.6" opacity="0.12" strokeLinecap="round" />
           </>
         )}
 
+        {/* Volleyball — 3 curved seam lines for panel recognition */}
+        <g transform="translate(106,128)">
+          <circle cx="0" cy="0" r="11" fill="url(#vball-fill)" stroke="var(--border)" strokeWidth="0.6" opacity="0.9" />
+          <path d="M -7.5,-6.5 Q 0,0 7.5,-6.5" fill="none" stroke="var(--muted)" strokeWidth="1" opacity="0.5" strokeLinecap="round" />
+          <path d="M -7.5,6.5 Q 0,0 7.5,6.5" fill="none" stroke="var(--muted)" strokeWidth="1" opacity="0.5" strokeLinecap="round" />
+          <path d="M 0,-11 L 0,11" fill="none" stroke="var(--muted)" strokeWidth="1" opacity="0.5" strokeLinecap="round" />
+          <circle cx="-3" cy="-3" r="1" fill="var(--border)" opacity="0.15" />
+        </g>
+
+        {/* Trail dot — CSS offset-path approach avoids JS path calculation */}
+        {!reduce && (
+          <circle r="4" fill="var(--fire)" opacity="0.55" filter="url(#vsoft-glow)"
+            style={{
+              offsetPath: "path('M 70 40 C 82 72, 88 100, 106 128')",
+              offsetDistance: "0%",
+              animation: "trail-ball 2.8s ease-in-out infinite"
+            }}
+          />
+        )}
+
+        {/* "R" monogram watermark */}
         <text
-          x="150" y="165" textAnchor="middle"
-          fontFamily="system-ui,-apple-system,sans-serif" fontWeight="800" fontSize="34"
-          fill="var(--ink)" opacity="0.12"
+          x="258" y="268"
+          textAnchor="end"
+          fontFamily="system-ui,-apple-system,sans-serif"
+          fontWeight="800" fontSize="24"
+          fill="var(--ink)" opacity="0.07"
           style={{ pointerEvents: "none", userSelect: "none" }}
         >
           R
         </text>
-
-        <circle cx="150" cy="268" r="6" fill="none" stroke="var(--fire)" strokeWidth="1.5" opacity="0.3" />
-        <path d="M 146 268 Q 150 263 154 268" fill="none" stroke="var(--electric)" strokeWidth="1.5" opacity="0.3" strokeLinecap="round" />
-
-        {!reduce && (
-          <circle
-            cx="150" cy="268" r="4" fill="var(--fire)" opacity="0.2"
-            style={{ animation: "node-pulse 3s ease-in-out infinite 0.3s" }}
-          />
-        )}
       </svg>
 
+      {/* ponytail: inline keyframes avoid external CSS file for two simple animations */ }
       {!reduce && (
         <style>{`
-          @keyframes spin-slow { to { transform: rotate(360deg); } }
-          @keyframes bolt-pulse { 0%,100% { opacity: 0.6; } 50% { opacity: 1; } }
-          @keyframes move-ball { 0% { offset-distance: 0%; } 100% { offset-distance: 100%; } }
-          @keyframes node-pulse { 0%,100% { opacity: 0.3; r: 2; } 50% { opacity: 0.8; r: 3; } }
+          @keyframes net-pulse { 0%,100% { opacity: 0.65; stroke-width: 1.6; } 50% { opacity: 0.95; stroke-width: 2; } }
+          @keyframes trail-ball { 0% { offset-distance: 0%; } 100% { offset-distance: 100%; } }
         `}</style>
       )}
     </div>

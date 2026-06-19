@@ -10,6 +10,7 @@ export default function Experience() {
   const [lineVisible, setLineVisible] = useState(false)
   const sectionRef = useRef<HTMLElement>(null)
 
+  // Trigger SVG stroke-dashoffset draw once when section enters viewport
   useEffect(() => {
     const el = sectionRef.current
     if (!el) return
@@ -26,7 +27,9 @@ export default function Experience() {
     return () => observer.disconnect()
   }, [])
 
+  // ponytail: fire/electric/water/grass = Pokémon starter cycle for visual variety
   const stepColors = ["var(--fire)", "var(--electric)", "var(--water)", "var(--grass)"]
+  // SVG connector: 3 Bézier segments forming a zigzag between alternating left/right nodes
   const pathD = "M 15 15 C 65 15, 65 40, 85 40 M 85 40 C 35 40, 35 65, 15 65 M 15 65 C 65 65, 65 90, 85 90"
 
   return (
@@ -48,6 +51,7 @@ export default function Experience() {
           {t("experience.titulo")}
         </motion.h2>
 
+        {/* ponytail: reduce-motion fallback = flat static cards, no SVG connector, no animation */}
         {reduce ? (
           <div className="space-y-8 max-w-3xl mx-auto">
             {experienceData.map((item, i) => (
@@ -67,6 +71,7 @@ export default function Experience() {
                 preserveAspectRatio="none"
                 style={{ opacity: lineVisible ? 1 : 0, transition: "opacity 0.6s ease" }}
               >
+                {/* Connector path: stroke-dashoffset transition draws the line on scroll */}
                 <path
                   d={pathD}
                   fill="none"
@@ -78,6 +83,7 @@ export default function Experience() {
                   strokeDashoffset={lineVisible ? 0 : 100}
                   style={{ transition: "stroke-dashoffset 1.5s cubic-bezier(0.16, 1, 0.3, 1)" }}
                 />
+                {/* Segment connectors: each Bézier segment draws with staggered delay */}
                 {[0, 1, 2].map((i) => {
                   const x1 = i % 2 === 0 ? 35 : 65
                   const y1 = 15 + i * 25
