@@ -55,7 +55,7 @@ export default function Skills() {
         whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: true }}
         transition={{ delay, duration: 0.2 }}
-        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-sm transition-all border cursor-default"
+        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-sm transition-all border cursor-default hover:-translate-y-0.5 focus-visible:-translate-y-0.5"
         style={{ backgroundColor: "var(--elevated)", borderColor: "var(--border)", color: "var(--muted)" }}
         whileHover={{ y: -2, borderColor: color }}
       >

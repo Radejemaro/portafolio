@@ -51,7 +51,11 @@ export default function NavDots() {
   }, [])
 
   const scrollTo = useCallback((id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
+    if (id === "hero") {
+      window.scrollTo({ top: 0, behavior: "smooth" })
+    } else {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
+    }
   }, [])
 
   return (

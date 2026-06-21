@@ -62,7 +62,8 @@ export default function Hero() {
 
   return (
     <section
-      className="relative min-h-[100dvh] flex items-center pt-20 overflow-hidden"
+      id="hero"
+      className="relative min-h-[100dvh] flex items-center pt-20 overflow-hidden scroll-mt-20"
       style={{ backgroundColor: "var(--bg)" }}
     >
       <div className="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center w-full">
@@ -83,7 +84,7 @@ export default function Hero() {
             <span style={{ color: "var(--fire)" }}>Macias</span>
           </h1>
 
-          <p className="text-xl md:text-2xl h-8 mb-10 font-light" style={{ color: "var(--muted)" }}>
+          <p className="text-xl md:text-2xl h-8 mb-10 font-light" style={{ color: "var(--muted)" }} aria-live="polite">
             {displayText}
             <span className="animate-pulse ml-0.5 font-mono" style={{ color: "var(--fire)" }}>
               |

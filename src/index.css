@@ -34,6 +34,8 @@
   --electric: oklch(0.75 0.18 95);
   --water: oklch(0.55 0.15 250);
   --grass: oklch(0.6 0.18 145);
+  --court-surface: oklch(0.92 0.015 85);
+  --court-line: oklch(0.35 0.02 85 / 0.6);
   --brand-glow: oklch(0.58 0.22 30 / 0.15);
 }
 
@@ -48,6 +50,8 @@
   --electric: oklch(0.78 0.18 95);
   --water: oklch(0.58 0.18 250);
   --grass: oklch(0.62 0.18 145);
+  --court-surface: oklch(0.08 0.025 260);
+  --court-line: oklch(0.7 0.12 85 / 0.5);
   --brand-glow: oklch(0.6 0.22 30 / 0.12);
 }
 
@@ -139,4 +143,24 @@
   background-color: rgba(255 255 255 / 0.2);
   transition: all 0.2s var(--ease-out);
   group-hover:translate-x-0.5 group-hover:-translate-y-0.5;
+}
+
+/* ponytail: minimal print styles — hide nav, show content in full */
+@media print {
+  nav, nav *, footer a[href*="//"], .btn-primary, .btn-secondary, #contact form, [class*="NavDots"], #root > *:not(main) {
+    display: none !important;
+  }
+  body, #root, main, section {
+    display: block !important;
+    background: white !important;
+    color: black !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: auto !important;
+  }
+  section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  h1, h2, h3, p { color: black !important; }
 }

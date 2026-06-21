@@ -1,5 +1,5 @@
 // Modal process viewer: opens overlay with step cards. No layout shift vs inline expand.
-import { useState, useEffect, useCallback } from "react"
+import { useState, useEffect, useCallback, useRef } from "react"
 import { useReducedMotion } from "motion/react"
 import { useLang } from "../i18n/useLang"
 
@@ -33,6 +33,8 @@ export default function ProcessFlow({ process }: ProcessFlowProps) {
   const [selected, setSelected] = useState(0)
   const { t } = useLang()
   const reduce = useReducedMotion()
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
 
   // Lock body scroll while modal is open, restore on close/unmount
   useEffect(() => {
@@ -43,6 +45,37 @@ export default function ProcessFlow({ process }: ProcessFlowProps) {
     }
     return () => {
       document.body.style.overflow = ""
+    }
+  }, [open])
+
+  // Focus trap: cycle Tab within modal, restore focus on close
+  useEffect(() => {
+    if (!open) return
+    const panel = panelRef.current
+    if (!panel) return
+    const prev = document.activeElement as HTMLElement | null
+
+    const focusable = panel.querySelectorAll<HTMLElement>(
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+    )
+    if (focusable.length > 0) focusable[0].focus()
+
+    const trap = (e: KeyboardEvent) => {
+      if (e.key !== "Tab") return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault()
+        first.focus()
+      }
+    }
+    panel.addEventListener("keydown", trap)
+    return () => {
+      panel.removeEventListener("keydown", trap)
+      prev?.focus()
     }
   }, [open])
 
@@ -66,6 +99,7 @@ export default function ProcessFlow({ process }: ProcessFlowProps) {
       <style>{`@keyframes modal-in { from { transform: scale(0.96); opacity: 0; } to { transform: scale(1); opacity: 1; } } @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }`}</style>
       <div className="mt-3">
         <button
+          ref={triggerRef}
           onClick={() => {
             setSelected(0)
             setOpen(true)
@@ -93,6 +127,7 @@ export default function ProcessFlow({ process }: ProcessFlowProps) {
           onClick={() => setOpen(false)}
         >
           <div
+            ref={panelRef}
             className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border p-6 md:p-8"
             style={{
               backgroundColor: "var(--elevated)",

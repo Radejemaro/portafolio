@@ -54,7 +54,7 @@ export default function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className={`group p-6 rounded-2xl transition-all ${i === 0 ? "md:col-span-2" : "md:col-span-1"}`}
+              className={`group p-6 rounded-2xl transition-all ${i === 0 ? "md:col-span-2" : "md:col-span-1"} hover:-translate-y-1 focus-visible:-translate-y-1`}
               style={{ backgroundColor: "var(--elevated)", borderColor: "var(--border)" }}
               whileHover={{ y: -4 }}
             >
